@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/gif" href="/favicon.gif" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Aditya Raghunath</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@800&family=Pinyon+Script&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4ede4;
+        --pill: #eadfd6;
+        --ink: #351a17;
+        --blue: #8ba7bd;
+        --cur-size: 32px;
+        --cur-ease: 0.35;
+        --cur-t: 0.18s;
+        --cur-hover: 1.15;
+        --cur-bw: 1.6;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #f4ede4;
+        }
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        overflow-x: hidden;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      .stage {
+        position: relative;
+        margin: auto;
+        width: min(100vw, calc(100vh * 1.292));
+        aspect-ratio: 1199/928;
+        container-type: inline-size;
+        user-select: none;
+      }
+      .lab,
+      .it,
+      .des,
+      .pf,
+      .yr,
+      .fb,
+      .ff {
+        position: absolute;
+      }
+      .lab {
+        font-weight: 600;
+        font-size: 1.6cqw;
+        top: 4.9%;
+        white-space: nowrap;
+      }
+      .lab.l {
+        left: 3.8%;
+      }
+      .lab.c {
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+      }
+      .lab.r {
+        right: 3.8%;
+        z-index: 20;
+      }
+      .lab button {
+        background: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 190px;
+        padding: 6px;
+        background: #faf6f1;
+        border: 1px solid #d9cfc4;
+        border-radius: 12px;
+        box-shadow: 0 24px 60px #351a1740;
+        transform-origin: top right;
+        transform: scale(0.94) translateY(-6px);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 0.25s,
+          visibility 0.25s;
+        font-size: 14px;
+        font-weight: 400;
+        text-align: left;
+      }
+      .menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .menu.c {
+        right: auto;
+        left: 50%;
+        width: 170px;
+        transform-origin: top center;
+        transform: translateX(-50%) scale(0.94) translateY(-6px);
+      }
+      .menu.c.open {
+        transform: translateX(-50%);
+      }
+      .menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: var(--ink);
+        text-decoration: none;
+        line-height: 1.3;
+      }
+      .menu a:hover,
+      .menu a:focus-visible {
+        background: #eadfd3;
+        outline: none;
+      }
+      .mi {
+        width: 26px;
+        height: 26px;
+        flex: none;
+      }
+      .mt {
+        fill: #e9e4dc;
+        stroke: #d6cec3;
+        stroke-width: 1.5;
+      }
+      .mo {
+        fill: none;
+        stroke: #2a2220;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dark .mt {
+        fill: #1a1a1a;
+        stroke: #2e2e2e;
+      }
+      .dark .mo {
+        stroke: #d9d9d9;
+      }
+      .it {
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+        transition:
+          transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.25s;
+        display: block;
+        background: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        text-align: center;
+      }
+      .ic {
+        display: block;
+        width: 100%;
+      }
+      .cap {
+        display: block;
+        font-size: 1.2cqw;
+        margin: 0.7cqw -50cqw 0;
+        white-space: nowrap;
+        color: #2b1a16;
+      }
+      .fo {
+        aspect-ratio: 115/92;
+      }
+      .th {
+        position: relative;
+        container-type: inline-size;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        box-shadow: 0 0.1cqw 0.5cqw #0002;
+        text-align: center;
+        color: #fff;
+        transition: box-shadow 0.25s;
+      }
+      .th > span {
+        font-size: 11cqw;
+        font-weight: 600;
+        line-height: 1.1;
+        text-shadow: 0 0 6px #0006;
+        font-family: "Inter Tight", sans-serif;
+      }
+      .th img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+      button.it {
+        cursor: pointer;
+      }
+      button.it:hover,
+      button.it:focus-visible {
+        transform: scale(1.07) translateY(-0.4cqw);
+        filter: drop-shadow(0 0.8cqw 0.8cqw #0003);
+        outline: none;
+      }
+      button.it:focus-visible .cap {
+        text-decoration: underline;
+      }
+      a.it {
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .app:hover {
+        animation: bob 0.45s;
+      }
+      @keyframes bob {
+        40% {
+          transform: translateY(-0.9cqw);
+        }
+        70% {
+          transform: translateY(0.1cqw);
+        }
+      }
+      .des {
+        left: 33%;
+        top: 26.4%;
+        font:
+          9.6cqw/1 "Pinyon Script",
+          cursive;
+        color: var(--blue);
+        transform: translateX(-50%) rotate(-5deg);
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .pf {
+        left: 52.7%;
+        top: 33.1%;
+        font:
+          800 14.6cqw/1 "Inter Tight",
+          sans-serif;
+        letter-spacing: -0.04em;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        color: var(--ink);
+        pointer-events: none;
+        z-index: 2;
+      }
+      .fb,
+      .ff {
+        left: 35.5%;
+        top: 40.9%;
+        width: 28.9%;
+        aspect-ratio: 115/92;
+        transition:
+          transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.3s;
+      }
+      .fb {
+        z-index: 1;
+        pointer-events: none;
+      }
+      .ff {
+        z-index: 3;
+        display: block;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .ff svg,
+      .fb svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .stage:has(.ff:hover) :is(.fb, .ff),
+      .stage:has(.ff:focus-visible) :is(.fb, .ff) {
+        transform: scale(1.03) translateY(-0.8cqw);
+      }
+      .stage:has(.ff:hover) .fb {
+        filter: drop-shadow(0 1cqw 1.2cqw #0003);
+      }
+      .ff:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+      }
+      .yr {
+        left: 50%;
+        top: 74%;
+        transform: translateX(-50%);
+        font:
+          italic 3.5cqw/1 "Instrument Serif",
+          serif;
+        color: #3a1f1b;
+      }
+      .mob,
+      .democ,
+      .rip,
+      .dt {
+        display: none;
+      }
+      @keyframes dc {
+        0% {
+          opacity: 0;
+          transform: translate(24cqw, 26cqw);
+        }
+        12% {
+          opacity: 1;
+        }
+        46%,
+        58% {
+          opacity: 1;
+          transform: none;
+        }
+        63% {
+          transform: scale(0.8);
+        }
+        69% {
+          transform: none;
+        }
+        82% {
+          opacity: 1;
+          transform: none;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(14cqw, 18cqw);
+        }
+      }
+      @keyframes rp {
+        0%,
+        62% {
+          opacity: 0;
+          transform: scale(0.2);
+        }
+        64% {
+          opacity: 0.9;
+          transform: scale(0.2);
+        }
+        86% {
+          opacity: 0;
+          transform: scale(1.7);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes fk {
+        0%,
+        58% {
+          transform: none;
+        }
+        63% {
+          transform: scale(0.975);
+        }
+        70%,
+        88% {
+          transform: scale(1.03) translateY(-0.8cqw);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          flex-direction: column;
+        }
+        .stage {
+          width: 100vw;
+          aspect-ratio: 100/108;
+          margin: 0 auto;
+        }
+        .stage > .it {
+          display: none;
+        }
+        .lab {
+          font-size: 3.7cqw;
+          top: 6.4cqw;
+        }
+        .lab.l {
+          left: 8.4%;
+        }
+        .lab.r {
+          right: 6.2%;
+        }
+        .lab.c {
+          top: 4.5cqw;
+        }
+        .lab.c button {
+          padding: 1.7cqw 5.6cqw;
+          border-radius: 99px;
+          background: var(--pill);
+          transition: background 0.3s;
+        }
+        .des {
+          left: 26%;
+          top: 19.5cqw;
+          font-size: 12cqw;
+        }
+        .pf {
+          left: 50%;
+          top: 28.5cqw;
+          font-size: 17cqw;
+        }
+        .fb,
+        .ff {
+          left: 22.8%;
+          top: 62.5cqw;
+          width: 54.3%;
+        }
+        .fb {
+          filter: drop-shadow(0 3cqw 4cqw #2f6c9a2e);
+        }
+        .pf::after {
+          content: ".";
+        }
+        .yr {
+          display: none;
+        }
+        .dt {
+          display: block;
+          position: absolute;
+          left: 35.2%;
+          top: 44.5cqw;
+          font:
+            italic 6cqw/1 "Instrument Serif",
+            serif;
+          color: var(--ink);
+          white-space: nowrap;
+          pointer-events: none;
+          z-index: 2;
+        }
+        .democ,
+        .rip {
+          display: block;
+          position: absolute;
+          pointer-events: none;
+          z-index: 30;
+          left: 68%;
+          top: 91cqw;
+        }
+        .democ {
+          width: 7cqw;
+          opacity: 0;
+          transform-origin: 0.7cqw 0.6cqw;
+        }
+        .democ svg {
+          display: block;
+          width: 100%;
+          filter: drop-shadow(0 1px 1px #0003);
+        }
+        .rip {
+          width: 9cqw;
+          height: 9cqw;
+          margin: -4.5cqw 0 0 -4.5cqw;
+          border-radius: 50%;
+          border: 2px solid #3b86c4;
+          opacity: 0;
+        }
+        .stage.play .democ {
+          animation: dc 4.4s ease;
+        }
+        .stage.play .rip {
+          animation: rp 4.4s ease;
+        }
+        .stage.play :is(.fb, .ff) {
+          animation: fk 4.4s ease;
+        }
+        .mob {
+          display: block;
+          width: 100%;
+          padding: 6vw 0 calc(10vw + env(safe-area-inset-bottom, 0px));
+        }
+        .soc {
+          margin: 0 7.6vw;
+          padding: 3.8vw;
+          border-radius: 6vw;
+          background: #faf6f1;
+          box-shadow:
+            0 2vw 7vw #351a1714,
+            0 0 0 1px #351a170a;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3.8vw;
+        }
+        .sc {
+          display: flex;
+          flex-direction: column;
+          gap: 1.4vw;
+          padding: 3vw 3.6vw;
+          border-radius: 4vw;
+          background: var(--c);
+          color: var(--ink);
+          text-decoration: none;
+          font-size: 3.6vw;
+          box-shadow:
+            0 0.2vw 0.4vw #351a170d,
+            0 1.2vw 3vw #351a1712,
+            inset 0 0 0 1px #ffffff8c;
+          transition:
+            transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+            box-shadow 0.25s;
+        }
+        .sc:hover,
+        .sc:focus-visible {
+          transform: translateY(-0.8vw);
+          box-shadow:
+            0 0.4vw 0.8vw #351a1712,
+            0 3vw 6vw #351a1721,
+            inset 0 0 0 1px #ffffff8c;
+          outline: none;
+        }
+        .sc:last-child:nth-child(odd) {
+          grid-column: span 2;
+        }
+        .sc svg {
+          width: 8.6vw;
+          height: 8.6vw;
+        }
+        .sc.gh {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .gl {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1.4vw;
+        }
+        .fl {
+          margin-top: 0.6vw;
+          font-size: 3vw;
+          padding: 1vw 3.4vw;
+          border-radius: 1.6vw;
+          background: #faf6f1;
+          border: 1px solid #351a1722;
+        }
+        .cg {
+          display: grid;
+          grid-template-rows: repeat(7, 2.4vw);
+          grid-auto-flow: column;
+          grid-auto-columns: 2.4vw;
+          gap: 0.7vw;
+        }
+        .cg i {
+          border-radius: 0.6vw;
+          background: #e4ddd6;
+        }
+        .cg i[data-l="1"] {
+          background: #9be9a8;
+        }
+        .cg i[data-l="2"] {
+          background: #40c463;
+        }
+        .cg i[data-l="3"] {
+          background: #30a14e;
+        }
+        .cg i[data-l="4"] {
+          background: #216e39;
+        }
+        .dark .fl {
+          background: #3a3a3e;
+          border-color: #ffffff1a;
+        }
+        .dark .cg i {
+          background: #3a3a3e;
+        }
+        .dark .cg i[data-l="1"] {
+          background: #0e4429;
+        }
+        .dark .cg i[data-l="2"] {
+          background: #006d32;
+        }
+        .dark .cg i[data-l="3"] {
+          background: #26a641;
+        }
+        .dark .cg i[data-l="4"] {
+          background: #39d353;
+        }
+        .map {
+          position: relative;
+          display: block;
+          margin: 9vw 6.3vw 0;
+          aspect-ratio: 692/255;
+          border-radius: 4.8vw;
+          overflow: hidden;
+          background: #e8e4d8;
+          box-shadow:
+            0 2vw 6vw #351a1717,
+            0 0 0 1px #351a1710;
+        }
+        /* iframe oversized and clipped so OSM's +/- buttons sit outside the card; marker stays centred */
+        .map iframe {
+          position: absolute;
+          top: -90px;
+          left: -60px;
+          width: calc(100% + 120px);
+          height: calc(100% + 180px);
+          border: 0;
+          pointer-events: none;
+          filter: sepia(0.45) saturate(0.75) hue-rotate(-12deg) brightness(1.03)
+            contrast(0.92);
+        }
+        .pin {
+          position: absolute;
+          left: 3.2vw;
+          bottom: 3.2vw;
+          background: #faf6f1;
+          color: var(--ink);
+          font-size: 3.2vw;
+          padding: 1.8vw 3.4vw;
+          border-radius: 99px;
+          box-shadow: 0 1vw 3vw #351a1733;
+        }
+        .osm {
+          position: absolute;
+          right: 2.4vw;
+          bottom: 2vw;
+          font-size: 2.2vw;
+          color: var(--ink);
+          opacity: 0.55;
+        }
+        .dark .soc {
+          background: #242427;
+          box-shadow: 0 2vw 7vw #0006;
+        }
+        .dark .sc {
+          background: #2e2e32;
+          box-shadow:
+            0 0.2vw 0.4vw #0003,
+            0 1.2vw 3vw #0005,
+            inset 0 0 0 1px #ffffff0d;
+        }
+        .dark .map iframe {
+          filter: invert(0.9) hue-rotate(180deg) sepia(0.25) saturate(0.6)
+            brightness(0.9);
+        }
+        .dark .pin {
+          background: #2a2a2d;
+          color: #f2ede7;
+        }
+      }
+      /* modal */
+      .ov {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        background: #351a1722;
+        backdrop-filter: blur(3px);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s,
+          visibility 0.25s;
+      }
+      .ov.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .win {
+        width: min(560px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+        background: #faf6f1;
+        border: 1px solid #d9cfc4;
+        border-radius: 12px;
+        box-shadow: 0 24px 60px #351a1740;
+        transform: scale(0.94) translateY(10px);
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .ov.open .win {
+        transform: none;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #e6dcd1;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .bar b {
+        margin: 0 auto;
+        font-weight: 600;
+      }
+      .x {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #ff5f57;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #ddd;
+      }
+      .body {
+        padding: 20px;
+      }
+      .body .th {
+        width: 100%;
+        border-radius: 6px;
+        margin-bottom: 16px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        border: 1px solid #cdbfb2;
+        border-radius: 99px;
+        padding: 2px 10px;
+        margin-bottom: 8px;
+      }
+      .body p {
+        margin: 0;
+        line-height: 1.55;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 18px;
+      }
+      .grid button {
+        all: unset;
+        cursor: pointer;
+        display: block;
+        text-align: center;
+        font-size: 12px;
+      }
+      .grid button:focus-visible {
+        outline: 2px solid var(--ink);
+      }
+      .grid .th {
+        margin: 0 0 6px;
+      }
+      :root.dark {
+        --pill: #2c2c30;
+        --bg: #1c1c1e;
+        --ink: #f2ede7;
+        --blue: #8fb0cc;
+      }
+      .dark .cap,
+      .dark .yr {
+        color: #f2ede7;
+      }
+      .dark .win,
+      .dark .menu {
+        background: #2a2a2d;
+        border-color: #454548;
+      }
+      .dark .bar {
+        border-color: #3d3d40;
+      }
+      .dark .tag {
+        border-color: #5a5a5e;
+      }
+      .dark .dot {
+        background: #555;
+      }
+      .dark .menu a:hover,
+      .dark .menu a:focus-visible {
+        background: #3a3a3e;
+      }
+      .dark .ov {
+        background: #00000066;
+      }
+      .dark .th {
+        box-shadow: 0 0.1cqw 0.5cqw #0006;
+      }
+      /* cursor */
+      #cur {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 9999;
+        pointer-events: none;
+        display: none;
+        will-change: transform;
+      }
+      html.nc #cur {
+        display: block;
+      }
+      html.nc,
+      html.nc * {
+        cursor: none !important;
+      }
+      #cur svg {
+        display: block;
+        width: var(--cur-size);
+        height: var(--cur-size);
+        transform: scale(var(--s, 1)) rotate(var(--r, 0deg));
+        transform-origin: 2px 2px;
+        transition: transform var(--cur-t) ease;
+        filter: drop-shadow(0 1px 1px #0003);
+      }
+      #cur .ib {
+        display: none;
+        transform: translate(-9px, -12px);
+      }
+      #cur.t .ar {
+        display: none;
+      }
+      #cur.t .ib {
+        display: block;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0s !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fb7dc" />
+          <stop offset="1" stop-color="#5a9aca" />
+        </linearGradient>
+        <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#feda75" />
+          <stop offset=".3" stop-color="#fa7e1e" />
+          <stop offset=".55" stop-color="#d62976" />
+          <stop offset=".8" stop-color="#962fbf" />
+          <stop offset="1" stop-color="#4f5bd5" />
+        </linearGradient>
+        <symbol id="fb" viewBox="0 0 115 92">
+          <path
+            d="M0 8Q0 0 8 0H40Q46 0 50 5L54 9H107Q115 9 115 17V84Q115 92 107 92H8Q0 92 0 84Z"
+            fill="#5f9ec9"
+          />
+        </symbol>
+        <symbol id="ff" viewBox="0 0 115 92">
+          <rect
+            y="14"
+            width="115"
+            height="78"
+            rx="8"
+            fill="url(#g)"
+            opacity=".86"
+          />
+          <path
+            d="M8 14H107"
+            stroke="#e8eef3"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            opacity=".9"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="stage" id="st">
+      <div class="lab l" data-d="1">
+        <button id="th" data-i="1">dark</button>
+      </div>
+      <div class="lab c" data-d="1">
+        <button id="cv" data-i="1" aria-haspopup="menu" aria-expanded="false">
+          portfolio
+        </button>
+        <div class="menu c" id="cvm" role="menu">
+          <a role="menuitem" data-i="1" href="Aditya_Raghunath_CV.pdf" download
+            ><svg class="mi" viewBox="0 0 88 88" aria-hidden="true">
+              <rect class="mt" x=".5" y=".5" width="87" height="87" rx="20" />
+              <g class="mo" transform="translate(21 21) scale(1.9)">
+                <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+              </g></svg
+            >Download CV</a
+          >
+        </div>
+      </div>
+      <div class="lab r" data-d="1">
+        <button id="cm" data-i="1" aria-haspopup="menu" aria-expanded="false">
+          contact me
+        </button>
+        <div class="menu" id="mn" role="menu"></div>
+      </div>
+      <div class="fb" data-d="4">
+        <svg><use href="#fb" /></svg>
+      </div>
+      <div class="des" data-d="2">Aditya</div>
+      <h1 class="pf" data-d="2" style="margin: 0">Raghunath</h1>
+      <button
+        class="ff"
+        data-d="4"
+        data-i="big"
+        data-folder="portfolio"
+        aria-label="Open portfolio folder"
+      >
+        <svg><use href="#ff" /></svg>
+      </button>
+      <div class="yr" data-d="2">(2026)</div>
+      <div class="dt">November 10, 2026</div>
+      <div class="democ" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <path
+            d="M3 2.5V24l5.4-5 3.4 7.8 3.4-1.5-3.4-7.6H19Z"
+            fill="#fff"
+            stroke="#111"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <i class="rip"></i>
+    </main>
+    <section class="mob" aria-label="Links and location">
+      <div class="soc" id="soc"></div>
+      <a
+        class="map"
+        id="map"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open location in Maps"
+        data-i="1"
+        ><iframe
+          tabindex="-1"
+          loading="lazy"
+          title="Map"
+          aria-hidden="true"
+        ></iframe
+        ><span class="pin"></span
+        ><span class="osm">© OpenStreetMap contributors</span></a
+      >
+    </section>
+
+    <div
+      class="ov"
+      id="ov"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="win">
+        <div class="bar">
+          <button class="x" id="cl" aria-label="Close"></button
+          ><i class="dot"></i><i class="dot"></i><b id="mt"></b>
+        </div>
+        <div class="body txt" id="mb"></div>
+      </div>
+    </div>
+
+    <div id="cur" aria-hidden="true">
+      <svg class="ar" viewBox="0 0 32 32">
+        <path
+          d="M3 2.5V24l5.4-5 3.4 7.8 3.4-1.5-3.4-7.6H19Z"
+          fill="#fff"
+          stroke="#111"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <svg class="ib" viewBox="0 0 32 32">
+        <path
+          d="M12 6h8M12 26h8M16 6v20"
+          stroke="#111"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <script>
+      /* EDIT YOUR LINKS HERE */
+      const L = {
+        ig: "https://www.instagram.com/theraghunathaditya/",
+        em: "mailto:b250002@nitsikkim.ac.in",
+        yt: "https://www.youtube.com/@yourchannel",
+        gh: "https://github.com/440WATTs",
+        lc: "https://leetcode.com/u/raghunathaditya/",
+        sp: "https://open.spotify.com/user/317wwy6vkbuxhjgllf4a3l3b5zda?sci=spotify%3Acard-config%3A7FJNEcs8cdcQmxnaxskZMR",
+        li: "https://www.linkedin.com/in/axdii1011/",
+      };
+      const P = [
+        {
+          id: "eco",
+          file: "Techfest_NIT-sikkim.jpeg",
+          title: "Ecological School",
+          cat: "web design",
+          desc: "Website concept for a nature-first school: calm green palette, large type and a gentle, human tone.",
+          ar: "95/118",
+          bg: "linear-gradient(#9db8d4 0 38%,#5b8a3a 42%,#3d6a22)",
+          t: "М’ЯКИЙ ПІДХІД",
+          d: [790, 100, 95],
+          m: [70, 7.6, 20],
+          px: 10,
+        },
+        {
+          id: "wom",
+          file: "IIT_Guwahati.jpeg",
+          title: "NEST Octavate Hackathon",
+          cat: "social media",
+          desc: "This hackathon is a competitive problem-solving challenge held as part of OCTAVATE event, the annual tech conclave organized by the North Eastern Science and Technology (NEST) Cluster at IIT Guwahati, supported by the Ministry of Development of North Eastern Region (MDoNER) and the North Eastern Council (NEC)",
+          ar: "106/133",
+          bg: "linear-gradient(#444,#161616)",
+          t: '<b style="background:#ff5aa5;padding:2cqw 4cqw">ДУМОК</b>',
+          d: [67, 549, 106],
+          m: [6, 65.8, 24],
+          px: 10,
+        },
+        {
+          id: "re",
+          file: "real_estate.jpeg",
+          title: "Elysium Group",
+          cat: "web design",
+          desc: "Landing page for a real estate developer, built around a warm skyline photo and quiet editorial type.",
+          ar: "129/93",
+          bg: "linear-gradient(#2c313c,#8b5a3a 60%,#e39a52)",
+          t: "ELYSIUM GROUP",
+          d: [813, 742, 129],
+          m: [38, 86.2, 32],
+          px: 9,
+        },
+        {
+          id: "cake",
+          file: "small_aditya.jpeg",
+          title: "Cake Shop",
+          cat: "social media",
+          desc: "Playful social posts for a cake shop: layered textures with flavor-and-filling carousels.",
+          ar: "103/128",
+          bg: "repeating-linear-gradient(#6b4a35 0 8%,#a77b55 8% 16%,#d9b98a 16% 24%)",
+          t: '<b style="background:#f3e9a8;color:#1d3b8f;padding:2cqw 4cqw">Flavors &amp; Fillings</b>',
+          d: [985, 638, 103],
+          m: [66, 65.8, 25],
+          px: 8,
+        },
+      ];
+      const F = [
+        {
+          label: "about me",
+          cat: "web design",
+          d: [61, 192, 115],
+          m: [6, 7.6, 22],
+          px: 6,
+        },
+        {
+          label: "achievements",
+          cat: "social media",
+          d: [970, 169, 115],
+          m: [6, 22.2, 22],
+          px: 6,
+        },
+        {
+          label: "my projects",
+          cat: "portfolio",
+          d: [229, 743, 115],
+          m: [8, 85.3, 22],
+          px: 6,
+        },
+      ];
+      const I = {
+        gh: '<rect width="88" height="88" rx="20" fill="#ececec"/><path transform="translate(18 18) scale(2.1667)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#111"/>',
+        ig: '<rect width="88" height="88" rx="20" fill="url(#ig)"/><rect x="23" y="23" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="44" cy="44" r="10" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="56" cy="32" r="3" fill="#fff"/>',
+        li: '<rect width="88" height="88" rx="20" fill="#0a66c2"/><rect x="23" y="37" width="10" height="29" fill="#fff"/><circle cx="28" cy="27" r="5.8" fill="#fff"/><path d="M39 37h9.5v4c1.4-2.6 4.6-4.8 9-4.8 8.8 0 10.5 5.5 10.5 12.6V66H58V51c0-3.4-.1-6.5-4-6.5s-4.5 3-4.5 6.3V66H39Z" fill="#fff"/>',
+        em: '<rect width="88" height="88" rx="20" fill="#2f80ed"/><rect x="20" y="26" width="48" height="36" rx="6" fill="#fff"/><path d="M22 31l22 17 22-17" fill="none" stroke="#2f80ed" stroke-width="4" stroke-linejoin="round"/>',
+        lc: '<rect width="88" height="88" rx="20" fill="#1a1a1a"/><path d="M52 22L28 46a8 8 0 0 0 0 11l11 11a8 8 0 0 0 11 0" fill="none" stroke="#ffa116" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 44h24" stroke="#b3b3b3" stroke-width="6" stroke-linecap="round"/>',
+        yt: '<rect width="88" height="88" rx="20" fill="#ececec"/><rect x="14" y="25" width="60" height="38" rx="11" fill="#f00"/><path d="M38 35l16 9-16 9Z" fill="#fff"/>',
+        sp: '<rect width="88" height="88" rx="20" fill="#191414"/><circle cx="44" cy="44" r="29" fill="#1ed760"/><path d="M28 36c11-3 24-2 33 3M30 46c9-2.5 19-1.5 27 3M32 55c7-2 15-1.2 22 2.5" fill="none" stroke="#191414" stroke-width="4.2" stroke-linecap="round"/>',
+      };
+      const O = {
+        em: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 8l8 5.5L20 8"/>',
+        lc: '<path d="M15 3.5L5.7 13a3.2 3.2 0 0 0 0 4.5l2 2a3.2 3.2 0 0 0 4.5 0l2.3-2.3"/><path d="M11 12.5h9.5"/>',
+        ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+        gh: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+        yt: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+        sp: '<circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7.5-.7 10.5 1M7.5 13c3-.8 6-.5 8.5 1M8 16.3c2.3-.6 4.6-.4 6.5.7"/>',
+      };
+      const oi = (p) =>
+        `<svg class="mi" viewBox="0 0 88 88" aria-hidden="true"><rect class="mt" x=".5" y=".5" width="87" height="87" rx="20"/><g class="mo" transform="translate(21 21) scale(1.9)">${p}</g></svg>`;
+      const A = [
+        {
+          k: "GitHub",
+          u: L.gh,
+          d: [211, 109, 84],
+          m: [38, 7.6, 15],
+          px: 8,
+          svg: I.gh,
+        },
+        {
+          k: "Instagram",
+          u: L.ig,
+          d: [1068, 375, 88],
+          m: [38, 22.2, 15],
+          px: 8,
+          svg: I.ig,
+        },
+        {
+          k: "LinkedIn",
+          u: L.li,
+          d: [239, 601, 73],
+          m: [38, 66.7, 16],
+          px: 8,
+          svg: I.li,
+        },
+      ];
+      const st = document.getElementById("st"),
+        vars = (o) =>
+          `--x:${o.d[0] / 11.99}%;--y:${o.d[1] / 9.28}%;--w:${o.d[2] / 11.99}%;--mx:${o.m[0]}%;--my:${o.m[1]}%;--mw:${o.m[2]}%`;
+      const thumb = (p, fit) => {
+        const [a, b] = p.ar.split("/");
+        return `<div class="ic th" style="aspect-ratio:${p.ar};background:${p.bg}${fit ? `;width:min(100%,calc(46vh*${a / b}));margin:0 auto 16px` : ""}"><span>${p.t}</span><img src="${p.file}" alt="${p.title} preview" onerror="this.remove()"></div>`;
+      };
+      function add(tag, o, html) {
+        const e = document.createElement(tag);
+        e.className = "it" + (o.k ? " app" : "");
+        e.style.cssText = vars(o);
+        e.dataset.d = o.px;
+        e.innerHTML = html;
+        if (tag == "button") e.dataset.i = 1;
+        st.appendChild(e);
+        return e;
+      }
+      P.forEach((p) => {
+        const e = add(
+          "button",
+          p,
+          thumb(p) + `<span class="cap">${p.file}</span>`,
+        );
+        e.setAttribute("aria-label", "Open " + p.title);
+        e.onclick = () => openP(p);
+      });
+      F.forEach((f) => {
+        const e = add(
+          "button",
+          f,
+          `<svg class="ic fo"><use href="#fb"/><use href="#ff"/></svg><span class="cap">${f.label}</span>`,
+        );
+        e.setAttribute("aria-label", "Open " + f.label + " folder");
+        e.onclick = () => openF(f.cat);
+      });
+      A.forEach((a) => {
+        const e = add(
+          "a",
+          a,
+          `<svg class="ic" viewBox="0 0 88 88" aria-hidden="true">${a.svg}</svg>`,
+        );
+        e.href = a.u;
+        e.target = "_blank";
+        e.rel = "noopener noreferrer";
+        e.setAttribute("aria-label", a.k);
+        e.dataset.i = 1;
+      });
+      st.querySelector("[data-folder]").onclick = () => openC();
+
+      /* modal */
+      const ov = document.getElementById("ov"),
+        mt = document.getElementById("mt"),
+        mb = document.getElementById("mb");
+      let last;
+      function show(t, h) {
+        if (!ov.classList.contains("open")) last = document.activeElement;
+        mt.textContent = t;
+        mb.innerHTML = h;
+        ov.classList.add("open");
+        document.getElementById("cl").focus();
+      }
+      function openP(p) {
+        show(
+          p.file,
+          thumb(p, 1) +
+            `<span class="tag">${p.cat}</span><h2 style="margin:4px 0 8px;font:800 24px 'Inter Tight'">${p.title}</h2><p>${p.desc}</p>`,
+        );
+      }
+      function openF(c) {
+        const l = P.filter((p) => c == "portfolio" || p.cat == c);
+        show(
+          F.find((f) => f.cat == c).label,
+          `<div class="grid">${l.map((p) => `<button data-i="1" data-p="${p.id}">${thumb(p)}${p.file}</button>`).join("")}</div>`,
+        );
+        mb.querySelectorAll("[data-p]").forEach(
+          (b) => (b.onclick = () => openP(P.find((p) => p.id == b.dataset.p))),
+        );
+      }
+      function openC() {
+        show(
+          "portfolio",
+          `<div class="grid">${F.map((f) => `<button data-i="1" data-c="${f.cat}"><svg class="ic fo" style="margin-bottom:6px"><use href="#fb"/><use href="#ff"/></svg>${f.label}</button>`).join("")}</div>`,
+        );
+        mb.querySelectorAll("[data-c]").forEach(
+          (b) => (b.onclick = () => openF(b.dataset.c)),
+        );
+      }
+      function close() {
+        ov.classList.remove("open");
+        last && last.focus();
+      }
+      document.getElementById("cl").onclick = close;
+      ov.onclick = (e) => {
+        if (e.target == ov) close();
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key == "Escape" && ov.classList.contains("open")) close();
+      });
+      document.getElementById("cl").dataset.i = 1;
+
+      /* theme + menus */
+      const th = document.getElementById("th");
+      th.onclick = () => {
+        const d = document.documentElement.classList.toggle("dark");
+        th.textContent = d ? "light" : "dark";
+      };
+      const mn = document.getElementById("mn");
+      mn.innerHTML = [
+        ["Email", L.em, O.em],
+        ["Instagram", L.ig, O.ig],
+        ["GitHub", L.gh, O.gh],
+        ["LeetCode", L.lc, O.lc],
+        ["YouTube", L.yt, O.yt],
+        ["Spotify", L.sp, O.sp],
+      ]
+        .map(
+          ([n, u, s]) =>
+            `<a role="menuitem" data-i="1" href="${u}" ${u.startsWith("mailto") ? "" : 'target="_blank" rel="noopener noreferrer"'}>${oi(s)}${n}</a>`,
+        )
+        .join("");
+      const closeM = () => {
+        document
+          .querySelectorAll(".menu.open")
+          .forEach((m) => m.classList.remove("open"));
+        document
+          .querySelectorAll("[aria-haspopup]")
+          .forEach((b) => b.setAttribute("aria-expanded", false));
+      };
+      function pop(b, m) {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const o = !m.classList.contains("open");
+          closeM();
+          m.classList.toggle("open", o);
+          b.setAttribute("aria-expanded", o);
+        };
+        m.onclick = closeM;
+      }
+      pop(document.getElementById("cm"), mn);
+      pop(document.getElementById("cv"), document.getElementById("cvm"));
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".menu")) closeM();
+      });
+      addEventListener("keydown", (e) => {
+        if (e.key == "Escape") closeM();
+      });
+
+      /* cursor + parallax */
+      const rm = matchMedia("(prefers-reduced-motion:reduce)").matches,
+        fine = matchMedia("(hover:hover) and (pointer:fine)").matches,
+        cur = document.getElementById("cur"),
+        ar = cur.querySelector(".ar"),
+        pEls = [...document.querySelectorAll("[data-d]")];
+      let mx = -99,
+        my = -99,
+        cx = -99,
+        cy = -99,
+        nx = 0,
+        ny = 0,
+        px = 0,
+        py = 0,
+        on = false;
+      if (fine) document.documentElement.classList.add("nc");
+      addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        nx = (mx / innerWidth) * 2 - 1;
+        ny = (my / innerHeight) * 2 - 1;
+        if (!on) {
+          on = true;
+          cx = mx;
+          cy = my;
+        }
+      });
+      document.addEventListener("mouseleave", () => {
+        cur.style.opacity = 0;
+      });
+      document.addEventListener("mouseenter", () => {
+        cur.style.opacity = 1;
+      });
+      document.addEventListener("mouseover", (e) => {
+        const t = e.target,
+          i = t.closest("[data-i]");
+        cur.classList.toggle("t", !!t.closest(".txt p,.txt h2") && !i);
+        ar.style.setProperty(
+          "--s",
+          i ? (i.dataset.i == "big" ? 1.3 : "var(--cur-hover)") : 1,
+        );
+        ar.style.setProperty(
+          "--r",
+          i && i.dataset.i == "big" ? "-8deg" : "0deg",
+        );
+      });
+      (function loop() {
+        const k = rm ? 1 : 0.35;
+        cx += (mx - cx) * k;
+        cy += (my - cy) * k;
+        cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+        if (!rm && fine) {
+          px += (nx - px) * 0.08;
+          py += (ny - py) * 0.08;
+          pEls.forEach((e) => {
+            const d = +e.dataset.d;
+            e.style.translate = `${(-px * d).toFixed(2)}px ${(-py * d).toFixed(2)}px`;
+          });
+        }
+        requestAnimationFrame(loop);
+      })();
+      /* mobile extras: link cards, map, click demo */
+      const LOC = {
+        name: "Agra, Uttar Pradesh",
+        lat: 27.1767,
+        lon: 78.0081,
+      }; /* EDIT LOCATION HERE */
+      const GW = 12; /* weeks shown in the GitHub card */
+      document.getElementById("soc").innerHTML = [
+        ["LinkedIn", L.li, I.li, "#e6eff9"],
+        ["Spotify", L.sp, I.sp, "#e5f4ea"],
+        ["Instagram", L.ig, I.ig, "#f7e8ef"],
+        ["YouTube", L.yt, I.yt, "#fde8e6"],
+        ["GitHub", L.gh, I.gh, "#efecea"],
+      ]
+        .map(([n, u, s, c]) => {
+          const ic = `<svg viewBox="0 0 88 88" aria-hidden="true">${s}</svg><span>${n}</span>`;
+          return `<a class="sc${n == "GitHub" ? " gh" : ""}" data-i="1" href="${u}" target="_blank" rel="noopener noreferrer" style="--c:${c}">${n == "GitHub" ? `<span class="gl">${ic}<span class="fl">Follow</span></span><span class="cg" id="cg" aria-hidden="true">${"<i></i>".repeat(GW * 7)}</span>` : ic}</a>`;
+        })
+        .join("");
+      /* contribution grid: public contributions API (no token); grey squares stay if it fails */
+      fetch(
+        "https://github-contributions-api.jogruber.de/v4/" +
+          L.gh.split("/").filter(Boolean).pop() +
+          "?y=last",
+      )
+        .then((r) => r.json())
+        .then(({ contributions: c }) => {
+          const n = 7 * (GW - 1) + new Date().getDay() + 1;
+          document.getElementById("cg").innerHTML = c
+            .slice(-n)
+            .map(
+              (d) =>
+                `<i data-l="${d.level}" title="${d.count} on ${d.date}"></i>`,
+            )
+            .join("");
+        })
+        .catch(() => {});
+      const mapEl = document.getElementById("map");
+      mapEl.href =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(LOC.name);
+      mapEl.querySelector("iframe").src =
+        `https://www.openstreetmap.org/export/embed.html?bbox=${[LOC.lon - 0.15, LOC.lat - 0.055, LOC.lon + 0.15, LOC.lat + 0.055].join("%2C")}&layer=mapnik&marker=${LOC.lat}%2C${LOC.lon}`;
+      mapEl.querySelector(".pin").textContent = LOC.name;
+      const play = () => {
+        if (rm || !matchMedia("(max-width:700px)").matches) return;
+        st.classList.remove("play");
+        void st.offsetWidth;
+        st.classList.add("play");
+      };
+      setTimeout(play, 900);
+      setInterval(play, 10000);
+    </script>
+  </body>
+</html>

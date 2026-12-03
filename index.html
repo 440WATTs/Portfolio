@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/gif" href="./favicon.gif">
+    <link rel="icon" type="image/gif" href="/favicon.gif" />
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -721,20 +721,25 @@
         margin: 0 auto;
         font-weight: 600;
       }
-      .x {
-        width: 13px;
-        height: 13px;
+      /* macOS window controls: close / minimise / zoom */
+      .x,
+      .dot {
+        width: 12px;
+        height: 12px;
         border-radius: 50%;
+        box-shadow: inset 0 0 0 0.5px #0000001f;
+      }
+      .x {
         background: #ff5f57;
         border: 0;
         padding: 0;
         cursor: pointer;
       }
       .dot {
-        width: 13px;
-        height: 13px;
-        border-radius: 50%;
-        background: #ddd;
+        background: #febc2e;
+      }
+      .dot + .dot {
+        background: #28c840;
       }
       .body {
         padding: 20px;
@@ -775,6 +780,212 @@
       .grid .th {
         margin: 0 0 6px;
       }
+      /* achievements feed (post style) */
+      .fd {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .po {
+        border: 1px solid #e6dcd1;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff80;
+      }
+      .pi {
+        background: #eadfd6;
+      }
+      .pi img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .pi span {
+        display: none;
+      }
+      .pi.no {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+      .pi.no span {
+        display: block;
+        padding: 20px;
+        font-weight: 600;
+        color: #7a6a63;
+        text-align: center;
+      }
+      .pc {
+        padding: 12px 14px 14px;
+      }
+      .pc b {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .body .pc p {
+        font-size: 14px;
+        color: #5c4a44;
+      }
+      .dark .po {
+        border-color: #3d3d40;
+        background: #ffffff08;
+      }
+      .dark .pi {
+        background: #333;
+      }
+      .dark .body .pc p {
+        color: #c9c2bb;
+      }
+      /* project list (GitHub style) */
+      .rl {
+        margin: -20px;
+      }
+      .rp {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        border-top: 1px solid #e6dcd1;
+      }
+      .rp:first-child {
+        border-top: 0;
+      }
+      .rm {
+        flex: 1;
+        min-width: 0;
+      }
+      .rn {
+        font-weight: 600;
+        font-size: 18px;
+        color: #2f6fb0;
+        text-decoration: none;
+      }
+      .rn:hover,
+      .rn:focus-visible {
+        text-decoration: underline;
+        outline: none;
+      }
+      .vb {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        border: 1px solid #cdbfb2;
+        border-radius: 99px;
+        padding: 1px 7px;
+        margin-left: 6px;
+        vertical-align: 3px;
+        color: #6b5a52;
+      }
+      .vb.ar {
+        color: #9a6700;
+        border-color: #d4a72c;
+      }
+      .body .rd {
+        margin: 6px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #5c4a44;
+        overflow-wrap: anywhere;
+      }
+      .rd a {
+        color: inherit;
+      }
+      .rf {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 16px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: #7a6a63;
+      }
+      .rf i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: -1px;
+      }
+      .rf svg,
+      .sb svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        vertical-align: -2px;
+        margin-right: 4px;
+      }
+      .rs {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex: none;
+      }
+      .sb {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border: 1px solid #d9cfc4;
+        border-radius: 6px;
+        background: #f3ece4;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .sb:hover,
+      .sb:focus-visible {
+        background: #eadfd3;
+        outline: none;
+      }
+      .sk {
+        width: 150px;
+        height: 26px;
+      }
+      .sk polyline {
+        fill: none;
+        stroke: #30a14e;
+        stroke-width: 1.5;
+        vector-effect: non-scaling-stroke;
+      }
+      @media (max-width: 520px) {
+        .sk {
+          display: none;
+        }
+      }
+      .dark .rp {
+        border-color: #3d3d40;
+      }
+      .dark .rn {
+        color: #4493f8;
+      }
+      .dark .vb {
+        border-color: #5a5a5e;
+        color: #aaa;
+      }
+      .dark .vb.ar {
+        color: #d29922;
+        border-color: #9e6a03;
+      }
+      .dark .body .rd {
+        color: #c9c2bb;
+      }
+      .dark .rf {
+        color: #9a938d;
+      }
+      .dark .sb {
+        background: #3a3a3e;
+        border-color: #555;
+      }
+      .dark .sb:hover {
+        background: #45454a;
+      }
       :root.dark {
         --pill: #2c2c30;
         --bg: #1c1c1e;
@@ -795,9 +1006,6 @@
       }
       .dark .tag {
         border-color: #5a5a5e;
-      }
-      .dark .dot {
-        background: #555;
       }
       .dark .menu a:hover,
       .dark .menu a:focus-visible {
@@ -1069,6 +1277,71 @@
           px: 8,
         },
       ];
+      /* EDIT YOUR PROJECTS HERE: one {...} per repo, shown in the "my projects" window.
+   name = repo name on GitHub; desc, stars, license are optional; spark = activity line, small numbers, any length */
+      const R = [
+        {
+          name: "Portfolio",
+          vis: "Public",
+          lang: "HTML",
+          updated: "Dec 3",
+          spark: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        },
+        {
+          name: "UniKart",
+          vis: "Public",
+          desc: "UniKart: campus marketplace for NIT Sikkim (Next.js + Supabase). Preview: https://440watts.github.io/UniKart/",
+          lang: "HTML",
+          stars: 1,
+          updated: "Oct 24",
+          spark: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0],
+        },
+        {
+          name: "MARS-mining-safety",
+          vis: "Public",
+          desc: "MARS - Mining Accident and Risk Solutions: wearable + gas nodes + rover relay + 0-100 risk engine (Vishwakarma Awards 2026-27, VK26-IITH-SM-0078)",
+          lang: "Python",
+          license: "MIT License",
+          updated: "Oct 23",
+          spark: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0],
+        },
+        {
+          name: "unimart",
+          vis: "Public archive",
+          desc: "Moved to 440WATTs/UniKart (archived)",
+          lang: "HTML",
+          updated: "Oct 22",
+          spark: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+        },
+      ];
+      /* EDIT YOUR ACHIEVEMENTS HERE: newest first. file = image next to index.html; desc is optional */
+      const ACH = [
+        {
+          title: "IITG Hackathon Winners",
+          file: "IIT_Guwahati.jpeg",
+          desc: "This hackathon is a competitive problem-solving challenge held as part of OCTAVATE event, the annual tech conclave organized by the North Eastern Science and Technology (NEST) Cluster at IIT Guwahati, supported by the Ministry of Development of North Eastern Region (MDoNER) and the North Eastern Council (NEC)",
+        },
+        {
+          title: "Abhiyantran NIT Tech Fest Winners",
+          file: "Techfest_NIT-sikkim.jpeg",
+          desc: "",
+        },
+        {
+          title: "National Taekwondo Championship WINNER",
+          file: "taekwondo.jpeg",
+          desc: "",
+        },
+      ];
+      const LC = {
+        HTML: "#e34c26",
+        CSS: "#663399",
+        JavaScript: "#f1e05a",
+        TypeScript: "#3178c6",
+        Python: "#3572a5",
+        Java: "#b07219",
+        "C++": "#f34b7d",
+        C: "#555555",
+      };
       const F = [
         {
           label: "about me",
@@ -1142,7 +1415,7 @@
           `--x:${o.d[0] / 11.99}%;--y:${o.d[1] / 9.28}%;--w:${o.d[2] / 11.99}%;--mx:${o.m[0]}%;--my:${o.m[1]}%;--mw:${o.m[2]}%`;
       const thumb = (p, fit) => {
         const [a, b] = p.ar.split("/");
-        return `<div class="ic th" style="aspect-ratio:${p.ar};background:${p.bg}${fit ? `;width:min(100%,calc(46vh*${a / b}));margin:0 auto 16px` : ""}"><span>${p.t}</span><img src="${p.file}" alt="${p.title} preview" onerror="this.remove()"></div>`;
+        return `<div class="ic th" style="aspect-ratio:${p.ar};background:${p.bg}${fit ? `;width:min(100%,calc(46vh*${a / b}));margin:0 auto 16px` : ""}"><span>${p.t}</span><img src="${p.file}" alt="${p.title} preview" decoding="async" onerror="this.remove()"${fit ? ` onload="this.parentNode.style.maxWidth=this.naturalWidth+'px'"` : ""}></div>`;
       };
       function add(tag, o, html) {
         const e = document.createElement(tag);
@@ -1205,7 +1478,34 @@
             `<span class="tag">${p.cat}</span><h2 style="margin:4px 0 8px;font:800 24px 'Inter Tight'">${p.title}</h2><p>${p.desc}</p>`,
         );
       }
+      const STAR =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></svg>',
+        LAW =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M7 7l-3 7a3 3 0 0 0 6 0Zm10 0-3 7a3 3 0 0 0 6 0Z"/></svg>',
+        spark = (a) => {
+          const m = Math.max(1, ...a);
+          return `<svg class="sk" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="${a.map((v, i) => `${((i * 100) / (a.length - 1)).toFixed(1)},${(18 - (v / m) * 14).toFixed(1)}`).join(" ")}"/></svg>`;
+        },
+        ext = 'target="_blank" rel="noopener noreferrer" data-i="1"';
+      function openR() {
+        const gh = L.gh.replace(/\/$/, "");
+        show(
+          "my projects",
+          `<div class="rl">${R.map((r) => {
+            const u = `${gh}/${r.name}`;
+            return `<div class="rp"><div class="rm"><a class="rn" href="${u}" ${ext}>${r.name}</a><span class="vb${/archive/i.test(r.vis) ? " ar" : ""}">${r.vis}</span>${r.desc ? `<p class="rd">${r.desc.replace(/https?:\/\/\S+/g, (l) => `<a href="${l}" ${ext}>${l}</a>`)}</p>` : ""}<div class="rf"><span><i style="background:${LC[r.lang] || "#8b8b8b"}"></i>${r.lang}</span>${r.stars ? `<span>${STAR}${r.stars}</span>` : ""}${r.license ? `<span>${LAW}${r.license}</span>` : ""}<span>Updated on ${r.updated}</span></div></div><div class="rs"><a class="sb" href="${u}" ${ext}>${STAR}Star</a>${r.spark ? spark(r.spark) : ""}</div></div>`;
+          }).join("")}</div>`,
+        );
+      }
+      function openA() {
+        show(
+          "achievements",
+          `<div class="fd">${ACH.map((a) => `<article class="po"><div class="pi"><img src="${a.file}" alt="${a.title}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no');this.remove()"><span>${a.title}</span></div><div class="pc"><b>${a.title}</b>${a.desc ? `<p>${a.desc}</p>` : ""}</div></article>`).join("")}</div>`,
+        );
+      }
       function openF(c) {
+        if (c == "portfolio") return openR();
+        if (c == "social media") return openA();
         const l = P.filter((p) => c == "portfolio" || p.cat == c);
         show(
           F.find((f) => f.cat == c).label,
